@@ -84,7 +84,7 @@ jobs:
               assert manifest.get("version") == version, "Unexpected extension version"
           PY
       - name: Upload Edge extension package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: threatlens-edge-v${{ env.VERSION }}
           path: threatlens-edge-v${{ env.VERSION }}.zip
@@ -128,7 +128,7 @@ jobs:
               assert expected <= names, f"Missing files: {sorted(expected - names)}"
           PY
       - name: Upload Hugging Face backend update bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: threatlens-hf-backend-update-v${{ env.VERSION }}
           path: threatlens-hf-backend-update-v${{ env.VERSION }}.zip
@@ -143,7 +143,7 @@ jobs:
           cd repository-documentation
           zip -r ../threatlens-documentation-pack.zip .
       - name: Upload repository documentation pack
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: threatlens-documentation-pack
           path: threatlens-documentation-pack.zip
