@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="430" viewBox="0 0 1440 430" role="img" aria-labelledby="title desc">
+<title id="title">Threat Lens Multi-Vector Threat Triage</title><desc id="desc">A futuristic cybersecurity interface banner with a glowing shield, circuit traces, a rotating radar scan and three inspection vectors.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#020617"/><stop offset=".52" stop-color="#071a2c"/><stop offset="1" stop-color="#160d30"/></linearGradient>
+<linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".48" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/><animate attributeName="x1" values="0%;100%;0%" dur="15s" repeatCount="indefinite"/><animate attributeName="x2" values="100%;0%;100%" dur="15s" repeatCount="indefinite"/></linearGradient>
+<radialGradient id="aura"><stop offset="0" stop-color="#0ea5e9" stop-opacity=".34"/><stop offset="1" stop-color="#0ea5e9" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#64748b" stroke-opacity=".12"/><circle cx="0" cy="0" r="1.2" fill="#67e8f9" fill-opacity=".3"/></pattern>
+<filter id="blur"><feGaussianBlur stdDeviation="26"/></filter><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="clip"><rect x="8" y="8" width="1424" height="414" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+<rect width="1440" height="430" fill="url(#bg)"/><rect width="1440" height="430" fill="url(#grid)"/>
+<ellipse cx="330" cy="180" rx="430" ry="280" fill="url(#aura)" filter="url(#blur)"/><ellipse cx="1200" cy="280" rx="350" ry="220" fill="#7c3aed" opacity=".13" filter="url(#blur)"/>
+<g stroke="url(#neon)" fill="none" stroke-opacity=".48" stroke-width="2"><path d="M0 55h155l36 36h102"/><path d="M0 85h110l28 28h80"/><path d="M1440 62h-150l-36 36h-110"/><path d="M1440 92h-110l-28 28h-80"/><path d="M0 350h180l34-34h116"/><path d="M1440 350h-180l-34-34h-116"/></g>
+<g transform="translate(260 214)" filter="url(#glow)">
+<path d="M0 -142L112 -100V5C112 78 60 126 0 160C-60 126 -112 78 -112 5V-100Z" fill="#0b2238" stroke="url(#neon)" stroke-width="6"/>
+<path d="M0 -112L83 -81V4C83 60 45 101 0 127C-45 101 -83 60 -83 4V-81Z" fill="#071729" stroke="#38bdf8" stroke-opacity=".72" stroke-width="2"/>
+<path d="M-48 -20L-14 20L55 -58" fill="none" stroke="#5eead4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="130" fill="none" stroke="#38bdf8" stroke-opacity=".25" stroke-dasharray="4 12" stroke-width="2"/>
+</g>
+<g transform="translate(1110 215)" fill="none" stroke="url(#neon)" opacity=".55">
+<circle r="145" stroke-width="1.5"/><circle r="112" stroke-width="1" stroke-dasharray="7 9"/><circle r="77" stroke-width="1" stroke-dasharray="2 7"/><path d="M-160 0H160M0 -160V160" stroke-opacity=".4"/>
+<path d="M0 0L0 -142" stroke-width="4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="13s" repeatCount="indefinite"/></path>
+<path d="M0 0L135 -45" stroke-width="2" stroke-opacity=".45"/>
+</g>
+<g fill="#67e8f9" filter="url(#glow)"><circle cx="890" cy="80" r="3"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="1275" cy="335" r="4"><animate attributeName="opacity" values="1;.2;1" dur="2.9s" repeatCount="indefinite"/></circle><circle cx="430" cy="330" r="3"><animate attributeName="opacity" values=".25;1;.25" dur="1.8s" repeatCount="indefinite"/></circle></g>
+<g transform="translate(720 0)" text-anchor="middle"><text x="0" y="158" fill="#f8fafc" font-family="Segoe UI,Arial,sans-serif" font-size="82" font-weight="800" letter-spacing="5">THREAT LENS</text><rect x="-236" y="184" width="472" height="3" rx="2" fill="url(#neon)"/><text x="0" y="232" fill="#cbd5e1" font-family="Segoe UI,Arial,sans-serif" font-size="21" letter-spacing="4">MULTI-VECTOR THREAT TRIAGE</text><text x="0" y="278" fill="url(#neon)" font-family="Consolas,monospace" font-size="16" letter-spacing="2">PE BINARY  /  RASTER IMAGE  /  PDF</text><g transform="translate(0 330)" font-family="Consolas,monospace" font-size="12" letter-spacing="2" fill="#94a3b8"><text x="-215">STATIC ANALYSIS</text><text x="0">EXPLAINABLE AI</text><text x="215">EDGE EXTENSION</text></g></g>
+<rect x="-160" y="0" width="74" height="430" fill="#67e8f9" opacity=".055"><animateTransform attributeName="transform" type="translate" values="-180 0;1600 0;-180 0" dur="10s" repeatCount="indefinite"/></rect>
+<rect x="8" y="8" width="1424" height="414" rx="26" fill="none" stroke="url(#neon)" stroke-opacity=".55" stroke-width="2"/>
+</g></svg>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Threat Lens Edge Interceptor privacy and data handling information." />
+  <title>Privacy & Data Handling | Threat Lens</title>
+  <style>
+    :root { color-scheme: dark; --bg:#070b14; --panel:#101827; --line:#263449; --text:#e7edf6; --muted:#9aa9bd; --accent:#63c5ed; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(circle at top,#142238 0,var(--bg) 58%); color:var(--text); font:15px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:900px; margin:0 auto; padding:48px 22px 72px; }
+    article { background:rgba(16,24,39,.94); border:1px solid var(--line); border-radius:18px; padding:clamp(22px,5vw,42px); }
+    .eyebrow { color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { font-size:clamp(26px,4vw,38px); line-height:1.2; margin:10px 0; }
+    h2 { color:#c5eaff; font-size:19px; margin-top:30px; }
+    p,li { color:#c4cfdd; }
+    a { color:var(--accent); }
+    code { overflow-wrap:anywhere; color:#b9e5fa; }
+    .notice { padding:14px 16px; border:1px solid #765a2c; border-radius:10px; background:#2c2416; color:#f7dfb0; }
+    footer { color:var(--muted); margin-top:28px; font-size:13px; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <div class="eyebrow">Threat Lens · Data handling</div>
+    <h1>Privacy & Data Handling</h1>
+    <p>Updated December 27, 2026 · Applies to the Threat Lens web dashboard and Edge Interceptor source version 2.9.0.</p>
+    <p class="notice"><strong>Research prototype notice:</strong> Do not upload confidential, regulated, or sensitive files until the deployed hosting configuration, logging, retention, access controls, and third-party processing terms have been independently reviewed.</p>
+    <h2>1. What the extension can access</h2>
+    <p>The Manifest V3 extension is configured for supported attachment and download flows on Gmail (mail.google.com) and WhatsApp Web (web.whatsapp.com). It uses browser content scripts and a service worker to inspect attachment bytes it can observe through those site flows. Site changes, browser permissions, attachment delivery method, unsupported formats, and file-size limits can prevent interception. It does not inspect every browser download or every message automatically.</p>
+    <h2>2. What is sent to the analysis service</h2>
+    <p>Supported raster images are decoded and inspected locally in the Edge extension when browser image APIs are available. The local path calculates pixel entropy and samples a bounded number of red-channel LSBs; it does not upload the image bytes to the hosted API. If the browser does not provide the required local image APIs, the extension may fall back to the configured hosted analysis endpoint. PE-family inspection sends file bytes to the configured Threat Lens inference endpoint over HTTPS. The extension applies bounded inspection for some larger PE/WhatsApp payloads; incomplete results must remain on hold. The dashboard API accepts up to 20 MiB per file; batch submissions have a separate API cap. PDF handling scans bounded visible bytes and attempts to decompress Flate streams; encrypted or unsupported streams are not decoded.</p>
+    <p>The service may receive submitted file bytes, filename, declared MIME type, and analysis mode. The backend uses these inputs to produce static triage results. It does not intentionally execute uploaded binaries. Server logs include a random request ID, method, path, status code, timing, and client address; optional API-key and rate-limit controls can be enabled by the operator.</p>
+    <h2>3. Retention, logging and service providers</h2>
+    <p>Threat Lens application code does not provide a complete, independently verified zero-retention guarantee. The hosting provider, infrastructure configuration, platform logs, crash reporting, backups, and operational access policies may affect how request metadata or uploaded data is handled. The project operator must review and document those settings before making retention or confidentiality promises.</p>
+    <p>Do not rely on this prototype for sensitive enterprise files unless an appropriate data-processing and retention review has been completed.</p>
+    <h2>4. Local processing and caching</h2>
+    <p>The extension maintains short-lived in-memory scan and approval data to avoid repeating work during a browser session. Those entries are not intended to be permanent records. Browser termination or service-worker lifecycle events may clear this state. The extension should not be treated as an evidence-retention or incident-management system.</p>
+    <h2>5. Permissions and domains</h2>
+    <ul>
+      <li>downloads: observes and holds supported Gmail-related browser downloads while inspection is performed.</li>
+      <li>tabs: communicates scan status to supported Gmail tabs.</li>
+      <li>Host access: WhatsApp Web, Gmail, Google-hosted attachment content, the Threat Lens API endpoint, and the Threat Lens dashboard.</li>
+    </ul>
+    <p>Permissions are limited to the domains and APIs currently declared in extension/manifest.json. Review the manifest and source before installing a release.</p>
+    <h2>6. Security limitations</h2>
+    <p>Threat Lens performs static triage, not full malware detonation, endpoint isolation, operating-system quarantine, or enterprise-wide SIEM enforcement. A low-risk or no-indicator result is not proof that a file is safe. Unsupported, partially inspected, mismatched, or insufficiently classified files should remain on hold for independent review. Non-critical/unknown PDFs and complete, non-spoofed medium-risk raster images may be downloaded only after an explicit per-file user confirmation; the download remains unverified and is not recorded as clean. High-risk, spoofed or incompletely inspected files remain held.</p>
+    <h2>7. Source and contact</h2>
+    <p>Source code and project updates: <a href="https://github.com/godly-raam/Threat-Lens" target="_blank" rel="noopener noreferrer">github.com/godly-raam/Threat-Lens</a>. For privacy or security questions, contact the project maintainer through the repository.</p>
+    <footer>This document describes current source-level behavior and known limitations. It is not a substitute for a reviewed privacy notice, service-provider assessment, or legal advice.</footer>
+  </article>
+</main>
+</body>
+</html>

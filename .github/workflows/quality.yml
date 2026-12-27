@@ -1,0 +1,150 @@
+name: Threat Lens quality checks
+
+on:
+  push:
+    branches: [main, 'demo-ready-*', 'investor-ready-*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Read project version
+        run: echo "VERSION=$(cat VERSION)" >> "$GITHUB_ENV"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+      - name: Lint Python sources
+        run: ruff check .
+      - name: Type-check Python sources
+        run: mypy main.py modules scripts
+      - name: Compile Python sources
+        run: python -m py_compile main.py app.py create_test_samples.py modules/*.py scripts/*.py
+      - name: Smoke-test FastAPI import and health endpoint
+        run: |
+          python - <<'PY'
+          from fastapi.testclient import TestClient
+          import main
+          response = TestClient(main.app).get("/health")
+          assert response.status_code == 200, response.text
+          assert response.json()["service"] == "Threat Lens", response.json()
+          PY
+      - name: Run Python tests
+        run: python -m pytest -q --cov=modules --cov=main --cov-report=term-missing
+      - name: Validate manifest and version sync
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, re
+          version = pathlib.Path("VERSION").read_text(encoding="utf-8").strip()
+          assert version == os.environ["VERSION"]
+          manifest = json.load(open("extension/manifest.json", encoding="utf-8"))
+          assert manifest["manifest_version"] == 3
+          assert manifest["version"] == version, manifest["version"]
+          config_js = pathlib.Path("extension/config.js").read_text(encoding="utf-8")
+          assert re.search(r'version:.*?"' + re.escape(version) + r'"', config_js)
+          PY
+      - name: Check JavaScript syntax
+        run: |
+          for file in extension/*.js assets/app.js; do
+            node --check "$file"
+          done
+      - name: Test extension logic
+        run: node --test tests/extension-policy.test.cjs tests/extension-media-inspector.test.cjs tests/extension-inspection.test.cjs
+      - name: Package Edge extension candidate
+        run: |
+          cd extension
+          zip -r "../threatlens-edge-v${VERSION}.zip" .
+      - name: Validate Edge extension package root
+        run: |
+          python - <<'PY'
+          import json, os, zipfile
+          version = os.environ["VERSION"]
+          with zipfile.ZipFile(f"threatlens-edge-v{version}.zip") as archive:
+              names = set(archive.namelist())
+              required = {"manifest.json", "background.js", "content.js", "injector.js",
+                          "policy.js", "media-inspector.js", "inspection.js", "config.js"}
+              assert required <= names, f"Missing files: {sorted(required - names)}"
+              manifest = json.loads(archive.read("manifest.json"))
+              assert manifest.get("version") == version, "Unexpected extension version"
+          PY
+      - name: Upload Edge extension package
+        uses: actions/upload-artifact@v4
+        with:
+          name: threatlens-edge-v${{ env.VERSION }}
+          path: threatlens-edge-v${{ env.VERSION }}.zip
+          if-no-files-found: error
+      - name: Prepare Hugging Face backend update bundle
+        run: |
+          mkdir -p hf-backend-update/modules hf-backend-update/assets
+          cp main.py app.py VERSION requirements.txt index.html privacy.html hf-backend-update/
+          cp assets/app.js assets/app.css assets/threatlens-hero.svg hf-backend-update/assets/
+          cp modules/*.py hf-backend-update/modules/
+          cat > hf-backend-update/UPLOAD_INSTRUCTIONS.txt <<EOF
+          Threat Lens backend update (API version ${VERSION})
+
+          Upload/replace these files in the ROOT of your Hugging Face Space repository:
+            main.py, app.py, VERSION, requirements.txt, index.html, privacy.html
+            assets/app.js, assets/app.css, assets/threatlens-hero.svg
+            modules/*.py
+
+          Keep the existing model checkpoint, class_names.json, and Space hardware/runtime
+          configuration. Commit the changes and wait for the Space to rebuild.
+
+          Verification:
+            GET /health
+          Expected JSON:
+            {"status":"ok","service":"Threat Lens","version":"${VERSION}"}
+          EOF
+      - name: Package Hugging Face backend update
+        run: |
+          cd hf-backend-update
+          zip -r "../threatlens-hf-backend-update-v${VERSION}.zip" .
+      - name: Validate Hugging Face backend update ZIP
+        run: |
+          python - <<'PY'
+          import os, zipfile
+          version = os.environ["VERSION"]
+          expected = {"main.py", "app.py", "VERSION", "requirements.txt", "index.html",
+                      "privacy.html", "UPLOAD_INSTRUCTIONS.txt", "modules/config.py",
+                      "modules/pdf_scanner.py", "modules/pe_inspector.py", "modules/briefing.py"}
+          with zipfile.ZipFile(f"threatlens-hf-backend-update-v{version}.zip") as archive:
+              names = set(archive.namelist())
+              assert expected <= names, f"Missing files: {sorted(expected - names)}"
+          PY
+      - name: Upload Hugging Face backend update bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: threatlens-hf-backend-update-v${{ env.VERSION }}
+          path: threatlens-hf-backend-update-v${{ env.VERSION }}.zip
+          if-no-files-found: error
+      - name: Package repository documentation
+        run: |
+          mkdir -p repository-documentation
+          cp README.md CONTRIBUTING.md SECURITY.md CHANGELOG.md repository-documentation/
+          cp -r docs samples repository-documentation/
+          mkdir -p repository-documentation/github-templates
+          cp .github/ISSUE_TEMPLATE/*.md .github/PULL_REQUEST_TEMPLATE.md repository-documentation/github-templates/
+          cd repository-documentation
+          zip -r ../threatlens-documentation-pack.zip .
+      - name: Upload repository documentation pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: threatlens-documentation-pack
+          path: threatlens-documentation-pack.zip
+          if-no-files-found: error

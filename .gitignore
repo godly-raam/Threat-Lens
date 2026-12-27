@@ -1,5 +1,25 @@
+.venv/
 venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .env
+.env.*
+!.env.example
 .DS_Store
+Thumbs.db
+*.log
+
+# Model weights are supplied separately.
+models/*.pth
+models/*.pt
+
+# Generated fixtures, binaries, screenshots, and build artifacts.
+*.exe
+*.zip
+images/
+evaluation-output/
+hf-backend-update/
+repository-documentation/

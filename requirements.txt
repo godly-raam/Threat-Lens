@@ -1,8 +1,6 @@
-fastapi
-uvicorn[standard]
-python-multipart
-pillow
-numpy
-matplotlib
-spaces
-gradio
+-r requirements-ci.txt
+matplotlib==3.10.9
+torch==2.16.0
+torchvision==0.29.2
+spaces==0.53.0
+gradio==6.34.0

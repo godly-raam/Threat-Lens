@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Threat Lens Edge Interceptor",
+  "version": "2.9.0",
+  "description": "Static attachment triage and analyst review for Gmail and WhatsApp Web.",
+  "permissions": [
+    "downloads",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://mail.google.com/*",
+    "https://*.googleusercontent.com/*",
+    "https://teem5002-aegissoc-backend.hf.space/*",
+    "https://aegis-soc-security.vercel.app/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*",
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "injector.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*",
+        "https://mail.google.com/*",
+        "https://aegis-soc-security.vercel.app/*"
+      ],
+      "js": [
+        "config.js",
+        "policy.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

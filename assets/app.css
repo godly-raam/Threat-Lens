@@ -1,0 +1,199 @@
+@layer base {
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #030712;
+        color: #f1f5f9;
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+    }
+
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #cursorSpotlight {
+      pointer-events: none;
+      position: fixed;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(99, 102, 241, 0.05) 40%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1;
+    }
+
+    #cyberDot {
+      pointer-events: none;
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background-color: #38bdf8;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      box-shadow: 0 0 10px #38bdf8, 0 0 20px #38bdf8;
+    }
+
+    #cyberRing {
+      pointer-events: none;
+      position: fixed;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid rgba(56, 189, 248, 0.6);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9998;
+      transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), height 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s;
+    }
+
+    @keyframes rotateConic {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .neon-border-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+    }
+
+    .neon-border-box::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent 0%, transparent 60%, rgba(56, 189, 248, 0.7) 80%, rgba(99, 102, 241, 0.9) 100%);
+      animation: rotateConic 4s linear infinite;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.4s ease-in-out;
+    }
+
+    .neon-border-box.is-active::before {
+      opacity: 1;
+      animation: rotateConic 1.8s linear infinite;
+    }
+
+    .neon-border-box.is-threat::before {
+      background: conic-gradient(from 0deg, transparent 0%, transparent 60%, rgba(244, 63, 94, 0.8) 80%, #ef4444 100%);
+      opacity: 1;
+      animation: rotateConic 2.5s linear infinite;
+    }
+
+    .neon-inner-content {
+      position: relative;
+      z-index: 1;
+      border-radius: inherit;
+    }
+
+    @keyframes laserSweep {
+      0% {
+        top: 0%;
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      90% {
+        opacity: 1;
+      }
+
+      100% {
+        top: 100%;
+        opacity: 0;
+      }
+    }
+
+    .laser-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.9) 20%, #38bdf8 50%, rgba(99, 102, 241, 0.9) 80%, transparent 100%);
+      box-shadow: 0 0 20px #38bdf8, 0 0 36px rgba(56, 189, 248, 0.8), 0 0 8px #ffffff;
+      animation: laserSweep 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      z-index: 20;
+    }
+
+    @keyframes radarSpin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .radar-sweep-line {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 140%;
+      height: 140%;
+      margin-left: -70%;
+      margin-top: -70%;
+      background: conic-gradient(from 0deg, rgba(56, 189, 248, 0.3) 0deg, transparent 60deg, transparent 360deg);
+      border-radius: 50%;
+      animation: radarSpin 2.4s linear infinite;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    #threatVignette {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      box-shadow: inset 0 0 160px rgba(244, 63, 94, 0.5), inset 0 0 60px rgba(244, 63, 94, 0.7);
+      opacity: 0;
+      transition: opacity 0.5s ease-out;
+      z-index: 999;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s, border-color 0.3s;
+    }
+
+    @keyframes revealUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-reveal {
+      animation: revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .scan-mesh-overlay {
+      background-size: 24px 24px;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+    }
